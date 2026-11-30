@@ -21,12 +21,14 @@ if ($LASTEXITCODE -ne 0) {
 git push
 if ($LASTEXITCODE -ne 0) { Write-Host "GitHub push failed."; exit $LASTEXITCODE }
 
-# Avoid generating a temporary Bash script on Windows.
-# Copy the static export directly, matching the working SSH/SCP connection.
 ssh -o IdentitiesOnly=yes -i $Key -p 8022 "${UserName}@${HostName}" "mkdir -p '$RemoteRoot'"
 if ($LASTEXITCODE -ne 0) { Write-Host "Remote directory check failed."; exit $LASTEXITCODE }
 
 scp -o IdentitiesOnly=yes -i $Key -P 8022 -r .\out\* "${UserName}@${HostName}:${RemoteRoot}/"
 if ($LASTEXITCODE -ne 0) { Write-Host "Upload to ConoHa failed."; exit $LASTEXITCODE }
+
+$PermissionCommand = "find '$RemoteRoot' -type d -exec chmod 755 {} + && find '$RemoteRoot' -type f -exec chmod 644 {} +"
+ssh -o IdentitiesOnly=yes -i $Key -p 8022 "${UserName}@${HostName}" $PermissionCommand
+if ($LASTEXITCODE -ne 0) { Write-Host "Permission update failed."; exit $LASTEXITCODE }
 
 Write-Host "GitHub push and ConoHa deployment completed."
