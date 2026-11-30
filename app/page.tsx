@@ -1,69 +1,62 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
 
-export default function Home() {
+import PageTheme from "@/components/PageTheme";
+import Breadcrumb from "@/components/Breadcrumb";
+import { getSiteTree } from "@/lib/get-site-pages";
+import HeroFull from "@/components/HeroFull";
+import PhotoTileGrid from "@/components/PhotoTileGrid";
+import SectionHeading from "@/components/SectionHeading";
+
+export const metadata: Metadata = {
+  title: "空相人",
+  description: "空家と相続の人が書いた空家と相続とガレージハウスの教科書。",
+};
+
+export const sitemapTitle = "空相人";
+
+export default function Top() {
+  const pages = getSiteTree();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageTheme theme="default" headerMode="transparent">
+      <Breadcrumb pages={pages} />
+
+      <HeroFull
+        src="/images/top-0-p.webp"
+        mobileSrc="/images/top-0-s.webp"
+        alt="空相人"
+        titleLines={["家のこと。", "土地のこと。", "これからのこと。"]}
+        priority
+      />
+
+      <section className="page-section">
+        <div className="site-container">
+          <SectionHeading title="" />
+          <PhotoTileGrid items={[
+        {
+          href: "/akiya",
+          src: "/images/akiya-0-b.webp",
+          alt: "空家と相続",
+          title: "空家と相続",
+          text: "負動産や争族にしないために。",
+        },
+        {
+          href: "/garage",
+          src: "/images/garage-0-b.webp",
+          alt: "ガレージ",
+          title: "ガレージ",
+          text: "男の憧れ、ガレージライフ。",
+        },
+        {
+          href: "/garage/house",
+          src: "/images/house-0-b.webp",
+          alt: "ガレージハウス",
+          title: "ガレージハウス",
+          text: "ガレージのある家に住む、建てる。",
+        }
+      ]} tone="overlay" />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </PageTheme>
   );
 }
