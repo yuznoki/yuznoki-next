@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy.ps1",
+    "publish-site": "powershell -NoProfile -ExecutionPolicy Bypass -File ./publish-site.ps1"
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",
