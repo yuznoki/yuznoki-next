@@ -55,19 +55,7 @@ mkdir -p "`$ROOT/_next"
 if [ -d "`$STAGE/_next" ]; then
   cp -a "`$STAGE/_next/." "`$ROOT/_next/"
 fi
-cd "`$STAGE"
-find . -type f ! -name "*.html" ! -path "./_next/*" -print0 |
-while IFS= read -r -d '' file; do
-  rel="`${file#./}"
-  mkdir -p "`$ROOT/`$(dirname "`$rel")"
-  cp -p "`$file" "`$ROOT/`$rel"
-done
-find . -type f -name "*.html" -print0 |
-while IFS= read -r -d '' file; do
-  rel="`${file#./}"
-  mkdir -p "`$ROOT/`$(dirname "`$rel")"
-  cp -p "`$file" "`$ROOT/`$rel"
-done
+cp -a "`$STAGE/." "`$ROOT/"
 rm -rf "`$STAGE" "`$ARCHIVE" "/home/c2828124/yuznoki-deploy.sh"
 "@
 
