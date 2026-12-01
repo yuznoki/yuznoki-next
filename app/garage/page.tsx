@@ -99,6 +99,35 @@ export default function Garage() {
       ]} tone="overlay" />
         </div>
       </section>
+
+      <section className="page-section">
+        <div className="site-container">
+          <SectionHeading title="For Owner" />
+          <PhotoTileGrid items={[
+        {
+          href: "/garage/rentout",
+          src: "/images/rentout-0-b.webp",
+          alt: "ガレージハウス賃貸経営",
+          title: "ガレージハウス賃貸経営",
+          text: "ガレージハウスを貸したい。",
+        },
+        {
+          href: "/garage/monthly-rentout",
+          src: "/images/monthly-rentout-0-b.webp",
+          alt: "月極ガレージ賃貸経営",
+          title: "月極ガレージ賃貸経営",
+          text: "月極ガレージを貸したい。",
+        },
+        {
+          href: "/garage/parking-rentout",
+          src: "/images/parking-rentout-0-b.webp",
+          alt: "貸駐車場賃貸経営",
+          title: "貸駐車場賃貸経営",
+          text: "貸駐車場を貸したい。",
+        }
+      ]} tone="overlay" />
+        </div>
+      </section>
     </PageTheme>
   );
 }
