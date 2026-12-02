@@ -68,11 +68,32 @@ export default function House() {
           text: "こだわり、余すところなく形にする。",
         },
         {
+          href: "/garage/sale",
+          src: "/images/sale-0-b.webp",
+          alt: "分譲ガレージハウス",
+          title: "分譲ガレージハウス",
+          text: "手ごろな価格でガレージハウス。",
+        },
+        {
           href: "/garage/used",
           src: "/images/used-0-b.webp",
           alt: "中古ガレージハウス",
           title: "中古ガレージハウス",
           text: "予算がなくても、諦めない。",
+        },
+        {
+          href: "/garage/rentout",
+          src: "/images/rentout-0-b.webp",
+          alt: "ガレージハウス賃貸経営",
+          title: "ガレージハウス賃貸経営",
+          text: "ガレージハウスを貸したい。",
+        },
+        {
+          href: "/garage/tokyo",
+          src: "/images/tokyo-0-b.webp",
+          alt: "東京のガレージハウス事情",
+          title: "東京のガレージハウス事情",
+          text: "東京のガレージハウスは今。",
         }
       ]} tone="overlay" />
         </div>
