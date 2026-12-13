@@ -88,21 +88,21 @@ export default function Tokyo() {
           src: "/images/saitama-0-c.webp",
           alt: "埼玉のガレージハウス事情",
           title: "埼玉のガレージハウス事情",
-          description: "埼玉のガレージハウスは今、高速道路のIC付近を中心に賃貸ガレージハウス建設が盛ん。\n",
+          description: "埼玉のガレージハウスは今、高速道路のIC付近を中心に賃貸ガレージハウス建設が盛ん。東京からの需要・供給が流れてきている。\n",
         },
         {
           href: "/garage/chiba",
           src: "/images/chiba-0-c.webp",
           alt: "千葉のガレージハウス事情",
           title: "千葉のガレージハウス事情",
-          description: "千葉のガレージハウスは今。",
+          description: "千葉のガレージハウスは今、マリンレジャーのセカンドハウス需要や郊外型の定住用、都市部の堅い需要に法人需要と様々。",
         },
         {
           href: "/garage/ibaraki",
           src: "/images/ibaraki-0-c.webp",
           alt: "茨城のガレージハウス事情",
           title: "茨城のガレージハウス事情",
-          description: "茨城のガレージハウスは今。",
+          description: "茨城のガレージハウスは今、つくば・水戸周辺の賃貸需要と、地元民による注文建築需要の二本立て。建売はこれから伸びるかどうか工夫次第か。",
         }
       ]} />
         </div>

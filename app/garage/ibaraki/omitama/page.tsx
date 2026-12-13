@@ -68,7 +68,7 @@ export default function Omitama() {
           src: "/images/tsukuba-0-c.webp",
           alt: "つくば市のガレージハウス事情",
           title: "つくば市のガレージハウス事情",
-          description: "つくばのガレージハウスは今、",
+          description: "つくばのガレージハウスは今、賃貸も注文建築も需要は充分あります。建売も供給こそないもののチャンスは充分見込めるエリアです。",
         },
         {
           href: "/garage/tokyo",
